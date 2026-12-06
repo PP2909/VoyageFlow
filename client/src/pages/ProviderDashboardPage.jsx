@@ -106,7 +106,7 @@ export default function ProviderDashboardPage() {
     try {
       const payload = {
         ...pkgForm,
-        destinationId: Number(pkgForm.destinationId),
+        destinationId: pkgForm.destinationId,
         price: Number(pkgForm.price),
         durationDays: Number(pkgForm.durationDays),
         capacity: Number(pkgForm.capacity),

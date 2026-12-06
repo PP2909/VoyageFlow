@@ -86,7 +86,7 @@ export default function BookingCheckoutPage() {
 
       const res = await api.createBooking({
         packageId: pkg.id,
-        tripId: tripId ? Number(tripId) : null,
+        tripId: tripId || null,
         startDate,
         endDate,
         travellers: Number(travellers),

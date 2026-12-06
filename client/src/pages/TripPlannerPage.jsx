@@ -78,7 +78,7 @@ export default function TripPlannerPage() {
     try {
       const res = await api.createTrip({
         ...form,
-        destinationId: form.destinationId ? Number(form.destinationId) : null,
+        destinationId: form.destinationId || null,
         travellers: Number(form.travellers),
         budget: form.budget ? Number(form.budget) : 0,
       });
