@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Compass, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -8,7 +8,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 text-white mb-3">
-              <Compass className="w-6 h-6 text-teal-400" />
+              <span className="bg-white rounded-lg p-1.5 flex items-center">
+                <img src="/logo-mark.png" alt="VoyageFlow logo" className="h-7 w-auto" />
+              </span>
               <span className="font-display font-bold text-xl">VoyageFlow</span>
             </div>
             <p className="text-sm text-slate-400 max-w-md leading-relaxed">

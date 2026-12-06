@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { LogIn, Compass, KeyRound } from 'lucide-react';
+import { LogIn, KeyRound } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -69,9 +69,7 @@ export default function LoginPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center mx-auto mb-3">
-            <Compass className="w-6 h-6" />
-          </div>
+          <img src="/logo-mark.png" alt="VoyageFlow logo" className="h-14 w-auto mx-auto mb-3" />
           <h1 className="font-display text-2xl font-bold text-slate-900">Sign in to VoyageFlow</h1>
           <p className="text-sm text-slate-500 mt-1">
             Access your trips, bookings, partner hub, or admin console.

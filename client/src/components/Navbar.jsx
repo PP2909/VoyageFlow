@@ -38,9 +38,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
-              <Compass className="w-5 h-5" />
-            </div>
+            <img
+              src="/logo-mark.png"
+              alt="VoyageFlow logo"
+              className="h-9 w-auto group-hover:scale-105 transition-transform"
+            />
             <div>
               <span className="font-display font-bold text-xl tracking-tight text-slate-900">
                 Voyage<span className="text-teal-700">Flow</span>
