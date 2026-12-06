@@ -2,7 +2,7 @@
 
 A full-stack Travel Planning & Booking Platform (Capstone Project) built with React, Vite, Tailwind CSS, Node.js, Express and MongoDB. It features JWT authentication, role-based access control (`admin`, `traveller`, `provider`), trip itinerary planning, package booking with availability validation, sandbox payment simulation and verified reviews. The seeded catalogue covers popular Indian destinations, with prices in Indian Rupees (₹).
 
-**Live demo:** `<your-vercel-link>`
+**Live demo:** https://voyage-flow-eu7rs32xj-pp2909.vercel.app/
 **API:** https://voyageflow-api.onrender.com/api/health
 
 > The backend runs on Render's free tier, so the first request after a quiet period can take up to a minute while the server wakes up.
