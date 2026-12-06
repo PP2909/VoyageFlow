@@ -84,4 +84,4 @@ Every document has an auto-generated ObjectId `_id`, exposed as `id` in API resp
 ## Notes
 
 - Payments are a **sandbox simulation** only. No real money is processed.
-- Never commit `server/.env`. Use `server/.env.example` as the template.
+
