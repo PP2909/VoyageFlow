@@ -37,44 +37,6 @@ A full-stack Travel Planning & Booking Platform (Capstone Project) built with Re
 └── README.md
 ```
 
-## Setup & Local Run Guide
-
-### Prerequisites
-- Node.js 18+
-- MongoDB running locally, or a free MongoDB Atlas cluster
-
-### 1. Install dependencies
-```bash
-npm run install:all
-```
-
-### 2. Environment variables (`server/.env`)
-Copy `server/.env.example` to `server/.env`:
-```env
-PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/voyageflow
-JWT_SECRET=your_jwt_secret_key
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
-```
-For MongoDB Atlas, use your connection string as `MONGODB_URI`:
-```
-mongodb+srv://<username>:<password>@<cluster>.mongodb.net/voyageflow?retryWrites=true&w=majority
-```
-
-### 3. Seed demo data
-The database seeds automatically on the first server start. To reset it manually:
-```bash
-node server/utils/seed.js --force
-```
-
-### 4. Run the app
-Open two terminals:
-```bash
-npm run dev:server    # API on http://localhost:5000
-npm run dev:client    # App on http://localhost:5173
-```
 
 ## Deployment
 
