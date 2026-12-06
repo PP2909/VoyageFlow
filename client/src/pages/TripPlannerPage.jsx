@@ -121,7 +121,7 @@ export default function TripPlannerPage() {
               required
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
-              placeholder="e.g. Winter Escape to Swiss Alps"
+              placeholder="e.g. Winter Escape to Manali"
               className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"
             />
           </div>
@@ -267,7 +267,7 @@ export default function TripPlannerPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-semibold text-slate-700 mb-1">
-                Estimated Budget ($ USD)
+                Estimated Budget (₹ INR)
               </label>
               <input
                 type="number"

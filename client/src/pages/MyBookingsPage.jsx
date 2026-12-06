@@ -7,6 +7,7 @@ import StatusBadge from '../components/StatusBadge';
 import ConfirmModal from '../components/ConfirmModal';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatINR } from '../utils/currency';
 
 const STATUS_TABS = ['All', 'Pending', 'Confirmed', 'Completed', 'Cancelled', 'Rejected'];
 
@@ -113,7 +114,7 @@ export default function MyBookingsPage() {
                     <Users className="w-3.5 h-3.5 text-slate-400" />
                     {b.travellers} traveller(s)
                   </span>
-                  <span className="font-semibold text-slate-900">${b.total}</span>
+                  <span className="font-semibold text-slate-900">{formatINR(b.total)}</span>
                 </div>
               </div>
 

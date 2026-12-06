@@ -105,7 +105,7 @@ export default function HomePage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search Santorini, Kyoto, Swiss Alps..."
+                  placeholder="Search Goa, Jaipur, Manali..."
                   className="w-full py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none text-sm"
                 />
               </div>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Clock, Users, MapPin, Star } from 'lucide-react';
+import { formatINR } from '../utils/currency';
 
 const FALLBACK_PKG_IMG =
   'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80';
@@ -53,7 +54,7 @@ export default function PackageCard({ pkg }) {
 
         <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
           <div>
-            <span className="text-lg font-bold text-slate-900">${pkg.price}</span>
+            <span className="text-lg font-bold text-slate-900">{formatINR(pkg.price)}</span>
             <span className="text-xs text-slate-500"> / person</span>
           </div>
           <Link

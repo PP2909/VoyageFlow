@@ -15,6 +15,7 @@ import { useToast } from '../context/ToastContext';
 import StatusBadge from '../components/StatusBadge';
 import ConfirmModal from '../components/ConfirmModal';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatINR } from '../utils/currency';
 
 const INITIAL_DEST_FORM = {
   name: '',
@@ -243,7 +244,7 @@ export default function AdminDashboardPage() {
                       {d.name}, {d.country}
                     </span>
                     <span className="text-xs font-semibold text-teal-700">
-                      {d.booking_count} booking(s) • ${Number(d.total_value).toFixed(2)}
+                      {d.booking_count} booking(s) • {formatINR(d.total_value)}
                     </span>
                   </div>
                 ))}
@@ -316,7 +317,7 @@ export default function AdminDashboardPage() {
                 />
                 <input
                   type="number"
-                  placeholder="Avg Budget ($)"
+                  placeholder="Avg Budget (₹)"
                   value={destForm.averageBudget}
                   onChange={(e) => setDestForm({ ...destForm, averageBudget: e.target.value })}
                   className="px-3 py-2 rounded-xl border border-slate-300 text-sm"
@@ -449,7 +450,7 @@ export default function AdminDashboardPage() {
                     <p className="text-xs text-slate-500">{p.destinationName} • {p.type}</p>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{p.providerCompany}</td>
-                  <td className="px-4 py-3 font-semibold">${p.price}</td>
+                  <td className="px-4 py-3 font-semibold">{formatINR(p.price)}</td>
                   <td className="px-4 py-3"><StatusBadge status={p.status} /></td>
                   <td className="px-4 py-3 text-right space-x-2">
                     <button
@@ -498,7 +499,7 @@ export default function AdminDashboardPage() {
                   </td>
                   <td className="px-4 py-3">{b.packageTitle}</td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold">${b.total}</p>
+                    <p className="font-semibold">{formatINR(b.total)}</p>
                     <StatusBadge status={b.paymentStatus} />
                   </td>
                   <td className="px-4 py-3"><StatusBadge status={b.status} /></td>

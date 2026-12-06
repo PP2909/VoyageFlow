@@ -13,6 +13,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatINR } from '../utils/currency';
 
 export default function BookingCheckoutPage() {
   const { packageId } = useParams();
@@ -295,8 +296,8 @@ export default function BookingCheckoutPage() {
             {submitting
               ? 'Submitting Booking...'
               : payNow
-              ? `Submit Booking & Simulate Test Payment ($${estimatedTotal})`
-              : `Submit Booking Request ($${estimatedTotal})`}
+              ? `Submit Booking & Simulate Test Payment (${formatINR(estimatedTotal)})`
+              : `Submit Booking Request (${formatINR(estimatedTotal)})`}
           </button>
         </form>
 
@@ -321,7 +322,7 @@ export default function BookingCheckoutPage() {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-600">
                 <span>Price per traveller</span>
-                <span>${pkg.price}</span>
+                <span>{formatINR(pkg.price)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
                 <span className="flex items-center gap-1">
@@ -332,7 +333,7 @@ export default function BookingCheckoutPage() {
               <hr className="border-slate-100" />
               <div className="flex justify-between font-bold text-base text-slate-900">
                 <span>Total (Test)</span>
-                <span>${estimatedTotal}</span>
+                <span>{formatINR(estimatedTotal)}</span>
               </div>
             </div>
           </div>

@@ -15,6 +15,7 @@ import { useToast } from '../context/ToastContext';
 import PackageCard from '../components/PackageCard';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatINR } from '../utils/currency';
 
 const FALLBACK_IMG =
   'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80';
@@ -197,7 +198,7 @@ export default function DestinationDetailPage() {
               <div>
                 <p className="text-xs font-semibold text-slate-500 uppercase">Estimated Trip Budget</p>
                 <p className="text-sm font-semibold text-slate-900">
-                  {destination.averageBudget ? `~$${destination.averageBudget} / person` : 'Flexible'}
+                  {destination.averageBudget ? `~${formatINR(destination.averageBudget)} / person` : 'Flexible'}
                 </p>
               </div>
             </div>

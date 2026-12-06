@@ -16,6 +16,7 @@ import { useToast } from '../context/ToastContext';
 import StatusBadge from '../components/StatusBadge';
 import ConfirmModal from '../components/ConfirmModal';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatINR } from '../utils/currency';
 
 const INITIAL_PKG_FORM = {
   destinationId: '',
@@ -207,7 +208,7 @@ export default function ProviderDashboardPage() {
           <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2">
             <DollarSign className="w-5 h-5" />
           </div>
-          <p className="text-2xl font-bold text-slate-900">${totalRevenue.toFixed(2)}</p>
+          <p className="text-2xl font-bold text-slate-900">{formatINR(totalRevenue)}</p>
           <p className="text-xs text-slate-500">Confirmed Sandbox Revenue</p>
         </div>
       </div>
@@ -283,7 +284,7 @@ export default function ProviderDashboardPage() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">Price ($ / person)</label>
+              <label className="block text-xs font-semibold text-slate-600 mb-1">Price (₹ / person)</label>
               <input
                 type="number"
                 min="0"
@@ -411,7 +412,7 @@ export default function ProviderDashboardPage() {
                   <h3 className="font-bold text-slate-900">{b.packageTitle}</h3>
                   <p className="text-xs text-slate-600">
                     Traveller: <strong>{b.travellerName}</strong> ({b.travellerEmail}) • {b.travellers}{' '}
-                    guest(s) • {b.startDate} → {b.endDate} • <strong>${b.total}</strong>
+                    guest(s) • {b.startDate} → {b.endDate} • <strong>{formatINR(b.total)}</strong>
                   </p>
                   {b.specialRequests && (
                     <p className="text-xs text-slate-500">Requests: {b.specialRequests}</p>
@@ -464,7 +465,7 @@ export default function ProviderDashboardPage() {
               <p className="text-sm text-slate-600 line-clamp-2 my-3">{p.description}</p>
               <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
                 <span className="font-bold text-slate-900">
-                  ${p.price} <span className="text-xs font-normal text-slate-500">({p.capacity} cap)</span>
+                  {formatINR(p.price)} <span className="text-xs font-normal text-slate-500">({p.capacity} cap)</span>
                 </span>
                 <div className="flex gap-1.5">
                   <button

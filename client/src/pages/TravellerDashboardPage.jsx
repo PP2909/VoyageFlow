@@ -15,6 +15,7 @@ import { useToast } from '../context/ToastContext';
 import StatusBadge from '../components/StatusBadge';
 import DestinationCard from '../components/DestinationCard';
 import LoadingSpinner from '../components/LoadingSpinner';
+import { formatINR } from '../utils/currency';
 
 export default function TravellerDashboardPage() {
   const { user } = useAuth();
@@ -176,7 +177,7 @@ export default function TravellerDashboardPage() {
                   </div>
                   <p className="font-semibold text-sm text-slate-900">{b.packageTitle}</p>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    {b.startDate} → {b.endDate} • ${b.total}
+                    {b.startDate} → {b.endDate} • {formatINR(b.total)}
                   </p>
                 </Link>
               ))}

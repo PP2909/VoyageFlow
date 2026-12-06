@@ -17,6 +17,7 @@ import StatusBadge from '../components/StatusBadge';
 import ConfirmModal from '../components/ConfirmModal';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatINR } from '../utils/currency';
 
 export default function BookingDetailPage() {
   const { id } = useParams();
@@ -152,7 +153,7 @@ export default function BookingDetailPage() {
             </h2>
             <div className="flex justify-between text-slate-600">
               <span>Unit Price</span>
-              <span>${booking.unitPrice}</span>
+              <span>{formatINR(booking.unitPrice)}</span>
             </div>
             <div className="flex justify-between text-slate-600">
               <span>Travellers</span>
@@ -160,7 +161,7 @@ export default function BookingDetailPage() {
             </div>
             <div className="flex justify-between font-bold text-base text-slate-900 pt-2 border-t border-slate-200">
               <span>Total</span>
-              <span>${booking.total}</span>
+              <span>{formatINR(booking.total)}</span>
             </div>
             <div className="pt-2 text-xs text-slate-500 space-y-1">
               <p>

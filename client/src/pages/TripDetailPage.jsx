@@ -20,6 +20,7 @@ import { useToast } from '../context/ToastContext';
 import StatusBadge from '../components/StatusBadge';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatINR } from '../utils/currency';
 
 const ITEM_CATEGORIES = ['Sightseeing', 'Activity', 'Dining', 'Stay', 'Transit'];
 
@@ -631,7 +632,7 @@ export default function TripDetailPage() {
                     </div>
                     <p className="text-sm font-semibold text-slate-900">{b.packageTitle}</p>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      {b.startDate} → {b.endDate} • ${b.total}
+                      {b.startDate} → {b.endDate} • {formatINR(b.total)}
                     </p>
                   </Link>
                 ))}

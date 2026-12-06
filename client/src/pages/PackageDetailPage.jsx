@@ -16,6 +16,7 @@ import { useToast } from '../context/ToastContext';
 import StarRating from '../components/StarRating';
 import LoadingSpinner from '../components/LoadingSpinner';
 import EmptyState from '../components/EmptyState';
+import { formatINR } from '../utils/currency';
 
 const FALLBACK_IMG =
   'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1400&q=80';
@@ -210,7 +211,7 @@ export default function PackageDetailPage() {
           <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm sticky top-24">
             <div className="flex items-baseline justify-between mb-4">
               <div>
-                <span className="text-3xl font-bold text-slate-900">${pkg.price}</span>
+                <span className="text-3xl font-bold text-slate-900">{formatINR(pkg.price)}</span>
                 <span className="text-sm text-slate-500"> / person</span>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">

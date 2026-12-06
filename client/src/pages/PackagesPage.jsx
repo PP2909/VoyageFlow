@@ -92,7 +92,7 @@ export default function PackagesPage() {
             min="0"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            placeholder="Max price ($ per person)"
+            placeholder="Max price (₹ per person)"
             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"
           />
 

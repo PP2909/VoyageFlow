@@ -17,6 +17,39 @@ const { Review } = reviewModel;
 const savedModel = require('../models/savedModel');
 const { SavedDestination } = savedModel;
 
+const IMG_GOA = [
+        'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_JAIPUR = [
+        'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_MANALI = [
+        'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_KERALA = [
+        'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_RISHIKESH = [
+        'https://images.unsplash.com/photo-1600100397608-f010f423b971?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1591018653367-9dd7b7e11e0f?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_VARANASI = [
+        'https://images.unsplash.com/photo-1561359313-0639aad49ca6?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1627938823193-a7b1d1b1f7d5?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_LADAKH = [
+        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1626714485831-f8ea4f4ba3b7?auto=format&fit=crop&w=1200&q=80',
+      ];
+const IMG_MUMBAI = [
+        'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80',
+      ];
+
 async function seedDatabase(force = false) {
   await connectDb();
 
@@ -47,12 +80,12 @@ async function seedDatabase(force = false) {
   ]);
 
   const admin = await userModel.create({
-    name: 'Elena Vance',
+    name: 'Priya Mehta',
     email: 'admin@voyageflow.demo',
     passwordHash: adminPass,
     role: 'admin',
-    phone: '+1-555-0100',
-    city: 'San Francisco',
+    phone: '+91-98100-00100',
+    city: 'Mumbai',
   });
 
   const traveller = await userModel.create({
@@ -60,12 +93,12 @@ async function seedDatabase(force = false) {
     email: 'traveller@voyageflow.demo',
     passwordHash: travellerPass,
     role: 'traveller',
-    phone: '+1-555-0142',
-    city: 'Austin',
+    phone: '+91-98110-00142',
+    city: 'New Delhi',
   });
 
   await userModel.updateProfile(traveller.id, {
-    bio: 'Curious explorer who loves scenic rail journeys, coastal sunsets, and local street food.',
+    bio: 'Curious explorer who loves heritage forts, mountain roads, coastal sunsets, and local street food.',
     preferences: {
       travelStyle: 'Cultural & Scenic',
       budgetTier: 'Mid-range',
@@ -79,156 +112,136 @@ async function seedDatabase(force = false) {
   });
 
   const provider1 = await userModel.create({
-    name: 'Marco Rossi',
+    name: 'Rohan Kapoor',
     email: 'partner@voyageflow.demo',
     passwordHash: partnerPass,
     role: 'provider',
-    phone: '+1-555-0188',
-    city: 'Athens',
-    companyName: 'Horizon Trails & Stays',
+    phone: '+91-98200-00188',
+    city: 'Jaipur',
+    companyName: 'Heritage Trails India',
   });
 
   const provider2 = await userModel.create({
-    name: 'Sofia Lindqvist',
+    name: 'Ananya Iyer',
     email: 'alpine@voyageflow.demo',
     passwordHash: partnerPass,
     role: 'provider',
-    phone: '+41-44-555-0199',
-    city: 'Zurich',
-    companyName: 'Alpine & Coastal Adventures',
+    phone: '+91-98300-00199',
+    city: 'Manali',
+    companyName: 'Himalayan & Coastal Adventures',
   });
 
   const destinationsData = [
     {
-      name: 'Santorini',
-      country: 'Greece',
-      region: 'Cyclades',
+      name: 'Goa',
+      country: 'India',
+      region: 'Goa',
       category: 'Beach',
-      bestSeason: 'April - October',
-      averageBudget: 1450,
+      bestSeason: 'November - March',
+      averageBudget: 22000,
       isFeatured: true,
       description:
-        'Iconic whitewashed cliffside villages overlooking the deep blue Aegean Sea, volcanic beaches, sunset views in Oia, and Mediterranean gastronomy.',
-      highlights: ['Oia Sunset Cliffwalk', 'Caldera Catamaran Cruise', 'Ancient Akrotiri Ruins', 'Red Beach'],
-      images: [
-        'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Sun-soaked beaches, Portuguese-era churches in Old Goa, lively beach shacks, spice plantations, and a famously relaxed coastal culture.',
+      highlights: ['Baga & Calangute Beaches', 'Basilica of Bom Jesus', 'Fort Aguada Sunset', 'Dudhsagar Waterfalls'],
+      images: IMG_GOA,
       createdBy: admin.id,
     },
     {
-      name: 'Kyoto',
-      country: 'Japan',
-      region: 'Kansai',
+      name: 'Jaipur',
+      country: 'India',
+      region: 'Rajasthan',
       category: 'Heritage',
-      bestSeason: 'March - May, October - November',
-      averageBudget: 1800,
+      bestSeason: 'October - March',
+      averageBudget: 18000,
       isFeatured: true,
       description:
-        'Japan’s cultural heartland famed for thousands of vermilion torii gates, serene Zen rock gardens, bamboo groves, and preserved wooden machiya teahouses.',
-      highlights: ['Fushimi Inari Shrine', 'Arashiyama Bamboo Grove', 'Gion Geisha District', 'Kinkaku-ji Pavilion'],
-      images: [
-        'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'The Pink City of Rajasthan, famed for hilltop forts, royal palaces, bustling bazaars, block-print workshops, and rich Rajasthani cuisine.',
+      highlights: ['Amer Fort', 'Hawa Mahal', 'City Palace', 'Johari Bazaar Walk'],
+      images: IMG_JAIPUR,
       createdBy: admin.id,
     },
     {
-      name: 'Interlaken & Swiss Alps',
-      country: 'Switzerland',
-      region: 'Bernese Oberland',
+      name: 'Manali',
+      country: 'India',
+      region: 'Himachal Pradesh',
       category: 'Mountain',
-      bestSeason: 'June - September, December - February',
-      averageBudget: 2100,
+      bestSeason: 'March - June, December - February (Snow)',
+      averageBudget: 25000,
       isFeatured: true,
       description:
-        'Nestled between Lake Thun and Lake Brienz beneath towering snow-capped peaks, offering panoramic alpine trains, glacier hikes, and paragliding.',
-      highlights: ['Jungfraujoch Top of Europe', 'Lauterbrunnen Waterfalls', 'Lake Brienz Cruise', 'Harder Kulm Ridge'],
-      images: [
-        'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'A Himalayan valley town on the Beas river with snow-capped peaks, pine forests, apple orchards, and gateways to Solang Valley and Rohtang Pass.',
+      highlights: ['Solang Valley', 'Atal Tunnel & Rohtang Pass', 'Hadimba Devi Temple', 'Old Manali Cafes'],
+      images: IMG_MANALI,
       createdBy: admin.id,
     },
     {
-      name: 'Ubud & Uluwatu, Bali',
-      country: 'Indonesia',
-      region: 'Bali',
+      name: 'Alleppey & Munnar, Kerala',
+      country: 'India',
+      region: 'Kerala',
       category: 'Wellness',
-      bestSeason: 'April - October',
-      averageBudget: 950,
+      bestSeason: 'September - March',
+      averageBudget: 28000,
       isFeatured: true,
       description:
-        'Lush emerald rice terraces, tranquil yoga retreats, sacred water temples, and dramatic limestone sea cliffs with world-class surf breaks.',
-      highlights: ['Tegallalang Rice Terraces', 'Uluwatu Cliff Temple', 'Tirta Empul Purification', 'Nusa Penida Day Trip'],
-      images: [
-        'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Gentle backwater houseboats, emerald tea gardens, Ayurvedic retreats, and spice-scented hills in God’s Own Country.',
+      highlights: ['Alleppey Houseboat Cruise', 'Munnar Tea Estates', 'Ayurvedic Spa Retreat', 'Kathakali Performance'],
+      images: IMG_KERALA,
       createdBy: admin.id,
     },
     {
-      name: 'Queenstown',
-      country: 'New Zealand',
-      region: 'Otago',
+      name: 'Rishikesh',
+      country: 'India',
+      region: 'Uttarakhand',
       category: 'Adventure',
-      bestSeason: 'December - February, June - August',
-      averageBudget: 1950,
+      bestSeason: 'September - November, February - May',
+      averageBudget: 12000,
       isFeatured: false,
       description:
-        'The adventure capital of the world surrounded by the Southern Alps and Lake Wakatipu, ideal for fjord cruises, jet boating, and alpine trekking.',
-      highlights: ['Milford Sound Fjord', 'Skyline Gondola & Luge', 'Shotover Canyon', 'Arrowtown Historic Walk'],
-      images: [
-        'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'The yoga capital of the world on the banks of the Ganga, with white-water rafting, bungee jumping, riverside ashrams, and the evening Ganga Aarti.',
+      highlights: ['Ganga White-Water Rafting', 'Laxman Jhula', 'Triveni Ghat Aarti', 'Beatles Ashram'],
+      images: IMG_RISHIKESH,
       createdBy: provider2.id,
     },
     {
-      name: 'Marrakech',
-      country: 'Morocco',
-      region: 'Marrakech-Safi',
+      name: 'Varanasi',
+      country: 'India',
+      region: 'Uttar Pradesh',
       category: 'Heritage',
-      bestSeason: 'March - May, September - November',
-      averageBudget: 1100,
+      bestSeason: 'October - March',
+      averageBudget: 10000,
       isFeatured: false,
       description:
-        'Vibrant imperial city bursting with terracotta medina alleys, spice souks, tranquil courtyard riads, and gateways to the Atlas Mountains.',
-      highlights: ['Jemaa el-Fnaa Square', 'Jardin Majorelle', 'Bahia Palace', 'Agafay Desert Sunset'],
-      images: [
-        'https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'One of the world’s oldest living cities, with ghats along the Ganga, ancient temples, silk weaving lanes, and the mesmerising evening Ganga Aarti.',
+      highlights: ['Dashashwamedh Ghat Aarti', 'Kashi Vishwanath Temple', 'Sunrise Boat Ride', 'Sarnath'],
+      images: IMG_VARANASI,
       createdBy: provider1.id,
     },
     {
-      name: 'Reykjavik & Golden Circle',
-      country: 'Iceland',
-      region: 'Capital & South',
+      name: 'Leh & Ladakh',
+      country: 'India',
+      region: 'Ladakh',
       category: 'Adventure',
-      bestSeason: 'June - August, September - March (Aurora)',
-      averageBudget: 2300,
+      bestSeason: 'June - September',
+      averageBudget: 38000,
       isFeatured: false,
       description:
-        'Land of fire and ice featuring geothermal lagoons, cascading waterfalls, volcanic black-sand beaches, and Northern Lights expeditions.',
-      highlights: ['Blue Lagoon Geothermal Spa', 'Gullfoss Waterfall', 'Thingvellir Rift Valley', 'Aurora Borealis Tour'],
-      images: [
-        'https://images.unsplash.com/photo-1504829857797-ddff29c27927?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'A high-altitude cold desert of stark mountains, turquoise lakes, ancient Buddhist monasteries, and some of the highest motorable passes in the world.',
+      highlights: ['Pangong Tso Lake', 'Nubra Valley Dunes', 'Thiksey Monastery', 'Khardung La Pass'],
+      images: IMG_LADAKH,
       createdBy: provider2.id,
     },
     {
-      name: 'Singapore',
-      country: 'Singapore',
-      region: 'Southeast Asia',
+      name: 'Mumbai',
+      country: 'India',
+      region: 'Maharashtra',
       category: 'City',
-      bestSeason: 'February - April, July - September',
-      averageBudget: 1500,
+      bestSeason: 'November - February',
+      averageBudget: 20000,
       isFeatured: false,
       description:
-        'Futuristic garden city blending supertree conservatories, Michelin-recognized hawker centres, waterfront skylines, and multicultural neighbourhoods.',
-      highlights: ['Gardens by the Bay', 'Marina Bay Waterfront', 'Kampong Glam', 'Sentosa Coastal Walk'],
-      images: [
-        'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'India’s city of dreams, blending colonial architecture, Marine Drive sunsets, Bollywood culture, iconic street food, and a restless coastal energy.',
+      highlights: ['Gateway of India', 'Marine Drive', 'Elephanta Caves', 'Chowpatty Street Food'],
+      images: IMG_MUMBAI,
       createdBy: admin.id,
     },
   ];
@@ -237,131 +250,119 @@ async function seedDatabase(force = false) {
   for (const d of destinationsData) {
     destinations.push(await destinationModel.create(d));
   }
-  const [santorini, kyoto, swiss, bali, queenstown, marrakech, iceland, singapore] = destinations;
+  const [goa, jaipur, manali, kerala, rishikesh, varanasi, ladakh, mumbai] = destinations;
 
   const packagesData = [
     {
       providerId: provider1.id,
-      destinationId: santorini.id,
-      title: 'Santorini Caldera Sunset & Island Escape',
+      destinationId: goa.id,
+      title: 'Goa Beach Escape & Sunset Cruise',
       type: 'Tour Package',
-      price: 749,
+      price: 18500,
       durationDays: 4,
       capacity: 12,
       description:
-        'Four curated days across Oia, Fira, and the Aegean caldera including boutique cliffside stay, catamaran cruise with dinner, and local vineyard tasting.',
-      inclusions: ['3 Nights Cliffside Boutique Stay', 'Daily Breakfast', 'Sunset Catamaran Cruise', 'Port Transfers'],
-      images: [
-        'https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Four relaxed days across North and South Goa including a beachfront resort stay, Mandovi sunset cruise, Old Goa heritage walk, and a spice plantation lunch.',
+      inclusions: ['3 Nights Beachfront Resort', 'Daily Breakfast', 'Sunset River Cruise', 'Airport Transfers'],
+      images: IMG_GOA,
       status: 'active',
     },
     {
       providerId: provider1.id,
-      destinationId: kyoto.id,
-      title: 'Kyoto Heritage & Tea Ceremony Trail',
+      destinationId: jaipur.id,
+      title: 'Royal Rajasthan Heritage Trail',
       type: 'Tour Package',
-      price: 890,
-      durationDays: 5,
+      price: 15900,
+      durationDays: 4,
       capacity: 10,
       description:
-        'Guided cultural immersion through Kyoto’s UNESCO temples, early-morning Arashiyama bamboo walk, private matcha ceremony, and Nara excursion.',
-      inclusions: ['4 Nights Ryokan-Style Hotel', 'IC Transit Pass', 'Guided Shrine Walk', 'Matcha Tea Ceremony'],
-      images: [
-        'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Guided immersion through Jaipur’s forts and palaces, an elephant-free Amer Fort sunrise visit, a block-printing workshop, and a traditional Rajasthani thali dinner.',
+      inclusions: ['3 Nights Heritage Haveli Stay', 'Private AC Cab', 'Amer Fort Guided Tour', 'Block Printing Workshop'],
+      images: IMG_JAIPUR,
       status: 'active',
     },
     {
       providerId: provider2.id,
-      destinationId: swiss.id,
-      title: 'Alpine Panorama Rail & Glacier Pass',
+      destinationId: manali.id,
+      title: 'Manali Snow & Solang Valley Getaway',
       type: 'Tour Package',
-      price: 1120,
-      durationDays: 4,
+      price: 21500,
+      durationDays: 5,
       capacity: 14,
       description:
-        'Scenic cogwheel railway ascent to Jungfraujoch, Lauterbrunnen valley hike, and Lake Brienz boat cruise with Swiss chalet hospitality.',
-      inclusions: ['3 Nights Alpine Chalet', 'Jungfraujoch Rail Ticket', 'Lake Brienz Cruise', 'Breakfast & Fondue Night'],
-      images: [
-        'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Himalayan escape with Volvo transfers from Delhi, Solang Valley snow activities, an Atal Tunnel drive, and cosy riverside stays in Old Manali.',
+      inclusions: ['4 Nights Mountain Resort', 'Delhi-Manali Volvo', 'Solang Valley Activities', 'Breakfast & Dinner'],
+      images: IMG_MANALI,
       status: 'active',
     },
     {
       providerId: provider1.id,
-      destinationId: bali.id,
-      title: 'Ubud Jungle Sanctuary Villa & Spa',
+      destinationId: kerala.id,
+      title: 'Kerala Houseboat & Ayurveda Retreat',
       type: 'Hotel',
-      price: 420,
+      price: 14500,
       durationDays: 3,
       capacity: 8,
       description:
-        'Peaceful rainforest eco-villa overlooking the Ayung river valley with morning yoga sessions, Balinese massage, and organic farm breakfast.',
-      inclusions: ['Private Pool Suite', 'Morning Yoga Class', '60-Min Balinese Spa', 'Airport Pickup'],
-      images: [
-        'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80',
-        'https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1200&q=80',
-      ],
+        'Overnight Alleppey houseboat on the backwaters followed by an Ayurvedic spa retreat with daily yoga and traditional Kerala sadya meals.',
+      inclusions: ['1 Night Houseboat Stay', '2 Nights Ayurvedic Resort', 'Daily Yoga Session', 'Kerala Sadya Lunch'],
+      images: IMG_KERALA,
       status: 'active',
     },
     {
       providerId: provider2.id,
-      destinationId: queenstown.id,
-      title: 'Milford Sound Fjord Flight & Cruise',
+      destinationId: rishikesh.id,
+      title: 'Rishikesh Rafting & Camping Adventure',
       type: 'Activity',
-      price: 360,
-      durationDays: 1,
+      price: 3500,
+      durationDays: 2,
       capacity: 16,
       description:
-        'Full-day alpine adventure combining a scenic coach/cruise through Fiordland National Park with waterfall landings and picnic lunch.',
-      inclusions: ['Scenic Fjord Cruise', 'Glass-Roof Coach Transfer', 'Picnic Lunch', 'Nature Guide'],
-      images: ['https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1200&q=80'],
+        'Weekend adventure with 16 km Ganga white-water rafting, riverside camping, a bonfire evening, and a guided sunrise yoga session.',
+      inclusions: ['16 km River Rafting', 'Riverside Camp Stay', 'Bonfire & Dinner', 'Sunrise Yoga'],
+      images: IMG_RISHIKESH,
       status: 'active',
     },
     {
       providerId: provider1.id,
-      destinationId: marrakech.id,
-      title: 'Medina Heritage Riad & Atlas Day Trip',
+      destinationId: varanasi.id,
+      title: 'Varanasi Ghats & Ganga Aarti Experience',
       type: 'Tour Package',
-      price: 540,
+      price: 9800,
       durationDays: 3,
       capacity: 10,
       description:
-        'Stay inside a restored courtyard riad with rooftop breakfast, guided souk artisans walk, and Atlas Mountains Berber valley excursion.',
-      inclusions: ['2 Nights Boutique Riad', 'Medina Guided Tour', 'Atlas Valley Excursion', 'Mint Tea Welcome'],
-      images: ['https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=1200&q=80'],
+        'Spiritual and cultural journey with a sunrise boat ride, guided old-city temple walk, evening Ganga Aarti, and a day trip to Sarnath.',
+      inclusions: ['2 Nights Ghat-View Hotel', 'Sunrise Boat Ride', 'Sarnath Day Trip', 'Local Guide'],
+      images: IMG_VARANASI,
       status: 'active',
     },
     {
       providerId: provider2.id,
-      destinationId: iceland.id,
-      title: 'Golden Circle & Geothermal Lagoon Explorer',
-      type: 'Activity',
-      price: 295,
-      durationDays: 1,
-      capacity: 18,
+      destinationId: ladakh.id,
+      title: 'Ladakh Pangong & Nubra Expedition',
+      type: 'Tour Package',
+      price: 32000,
+      durationDays: 6,
+      capacity: 12,
       description:
-        'Small-group expedition to Thingvellir, Strokkur geyser, and Gullfoss waterfall capped off with evening geothermal lagoon admission.',
-      inclusions: ['Super-Jeep Transport', 'Lagoon Entry & Towel', 'Hot Chocolate & Pastries', 'Local Geologist Guide'],
-      images: ['https://images.unsplash.com/photo-1504829857797-ddff29c27927?auto=format&fit=crop&w=1200&q=80'],
+        'High-altitude circuit through Leh, Khardung La, Nubra Valley, and Pangong Tso with monastery visits and acclimatisation support.',
+      inclusions: ['5 Nights Hotels & Camps', 'Inner Line Permits', 'Oxygen Support', 'Breakfast & Dinner'],
+      images: IMG_LADAKH,
       status: 'active',
     },
     {
       providerId: provider1.id,
-      destinationId: singapore.id,
-      title: 'Marina Bay Skyline & Hawker Food Walk',
+      destinationId: mumbai.id,
+      title: 'Mumbai City Lights & Street Food Walk',
       type: 'Hotel',
-      price: 580,
+      price: 11500,
       durationDays: 3,
       capacity: 12,
       description:
-        'Modern city-center boutique stay paired with an evening Gardens by the Bay pass and guided heritage hawker tasting tour.',
-      inclusions: ['2 Nights City Hotel', 'Gardens Conservatory Pass', 'Guided Hawker Tasting', 'MRT EZ-Link Card'],
-      images: ['https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80'],
+        'Boutique stay near Marine Drive with a Gateway of India heritage walk, Elephanta Caves ferry trip, and a guided Chowpatty street food tasting tour.',
+      inclusions: ['2 Nights City Hotel', 'Elephanta Ferry Ticket', 'Guided Street Food Tour', 'Local Train Pass'],
+      images: IMG_MUMBAI,
       status: 'active',
     },
   ];
@@ -371,125 +372,125 @@ async function seedDatabase(force = false) {
     packages.push(await packageModel.create(p));
   }
 
-  await savedModel.toggle(traveller.id, santorini.id);
-  await savedModel.toggle(traveller.id, swiss.id);
+  await savedModel.toggle(traveller.id, goa.id);
+  await savedModel.toggle(traveller.id, manali.id);
 
-  const kyotoTrip = await tripModel.create({
+  const jaipurTrip = await tripModel.create({
     userId: traveller.id,
-    destinationId: kyoto.id,
-    destinationName: kyoto.name,
-    title: 'Autumn Maple & Temples in Kyoto',
-    startDate: '2026-11-10',
-    endDate: '2026-11-14',
+    destinationId: jaipur.id,
+    destinationName: jaipur.name,
+    title: 'Winter Heritage Trip to Jaipur',
+    startDate: '2027-01-10',
+    endDate: '2027-01-14',
     travellers: 2,
     travellerNames: ['Aarav Sharma', 'Meera Sharma'],
-    budget: 2400,
-    notes: 'Focus on early morning shrine visits before crowds and traditional vegetarian shojin ryori dining.',
+    budget: 45000,
+    notes: 'Early morning fort visits before crowds and plenty of traditional vegetarian Rajasthani food.',
     status: 'booked',
   });
 
   await itineraryModel.create({
-    tripId: kyotoTrip.id,
+    tripId: jaipurTrip.id,
     dayNumber: 1,
-    title: 'Arrive & Check-in at Higashiyama Ryokan',
-    location: 'Higashiyama Ward, Kyoto',
+    title: 'Arrive & Check-in at Heritage Haveli',
+    location: 'Bani Park, Jaipur',
     time: '14:00',
     category: 'Stay',
-    notes: 'Drop luggage and enjoy welcome matcha.',
+    notes: 'Drop luggage and enjoy a welcome masala chai.',
   });
   await itineraryModel.create({
-    tripId: kyotoTrip.id,
+    tripId: jaipurTrip.id,
     dayNumber: 1,
-    title: 'Evening Walk in Gion & Pontocho Alley',
-    location: 'Gion District',
+    title: 'Evening Shopping at Johari Bazaar',
+    location: 'Johari Bazaar',
     time: '18:30',
     category: 'Dining',
-    notes: 'Look for lantern-lit wooden teahouses.',
+    notes: 'Try pyaaz kachori and lassi at the old city stalls.',
   });
   await itineraryModel.create({
-    tripId: kyotoTrip.id,
+    tripId: jaipurTrip.id,
     dayNumber: 2,
-    title: 'Sunrise Hike at Fushimi Inari Taisha',
-    location: 'Fushimi Inari Shrine',
-    time: '06:45',
+    title: 'Sunrise Visit to Amer Fort',
+    location: 'Amer Fort',
+    time: '07:30',
     category: 'Sightseeing',
-    notes: 'Climb up to Yotsutsuji intersection for city panorama.',
+    notes: 'Arrive early to avoid crowds and catch the golden light on the ramparts.',
   });
   await itineraryModel.create({
-    tripId: kyotoTrip.id,
+    tripId: jaipurTrip.id,
     dayNumber: 3,
-    title: 'Arashiyama Bamboo Grove & River Boat',
-    location: 'Arashiyama',
-    time: '08:30',
+    title: 'City Palace & Hawa Mahal',
+    location: 'Old City, Jaipur',
+    time: '09:30',
     category: 'Activity',
-    notes: 'Visit Tenryu-ji garden right after the bamboo path.',
+    notes: 'Pick up a combined ticket for City Palace and Jantar Mantar.',
   });
 
-  const santoriniTrip = await tripModel.create({
+  const goaTrip = await tripModel.create({
     userId: traveller.id,
-    destinationId: santorini.id,
-    destinationName: santorini.name,
-    title: 'Aegean Summer Getaway',
-    startDate: '2027-06-15',
-    endDate: '2027-06-19',
+    destinationId: goa.id,
+    destinationName: goa.name,
+    title: 'Goa Beach Getaway',
+    startDate: '2027-02-20',
+    endDate: '2027-02-24',
     travellers: 2,
     travellerNames: ['Aarav Sharma', 'Meera Sharma'],
-    budget: 2000,
-    notes: 'Want sunset catamaran cruise and relaxed cliffside breakfast.',
+    budget: 40000,
+    notes: 'Want a relaxed beachfront stay, a sunset river cruise, and fresh seafood.',
     status: 'planning',
   });
 
   await itineraryModel.create({
-    tripId: santoriniTrip.id,
+    tripId: goaTrip.id,
     dayNumber: 1,
-    title: 'Fira to Oia Cliffside Sunset Walk',
-    location: 'Oia Castle',
+    title: 'Sunset at Fort Aguada',
+    location: 'Fort Aguada, Candolim',
     time: '17:30',
     category: 'Sightseeing',
-    notes: 'Wear comfortable walking shoes.',
+    notes: 'Carry a light jacket for the sea breeze.',
   });
 
   const completedBooking = await bookingModel.create({
-    bookingRef: 'TRV-2026-ALP801',
+    bookingRef: 'TRV-2026-MNL801',
     userId: traveller.id,
     packageId: packages[2].id,
     startDate: '2026-08-10',
-    endDate: '2026-08-14',
+    endDate: '2026-08-15',
     travellers: 2,
     travellerDetails: [{ name: 'Aarav Sharma' }, { name: 'Meera Sharma' }],
-    specialRequests: 'Window seats on cogwheel train if possible',
+    specialRequests: 'Ground-floor room if possible',
     unitPrice: packages[2].price,
     total: packages[2].price * 2,
     status: 'Completed',
     paymentStatus: 'Paid (Test)',
-    paymentMethod: 'Sandbox Test Card',
-    paymentRef: 'SBX-ALP801-OK',
+    paymentMethod: 'Sandbox UPI Test',
+    paymentRef: 'SBX-MNL801-OK',
   });
 
   await bookingModel.create({
-    bookingRef: 'TRV-2026-BAL404',
+    bookingRef: 'TRV-2026-KER404',
     userId: traveller.id,
     packageId: packages[3].id,
     startDate: '2026-09-04',
     endDate: '2026-09-07',
     travellers: 2,
     travellerDetails: [{ name: 'Aarav Sharma' }, { name: 'Meera Sharma' }],
-    specialRequests: 'Vegetarian breakfast',
+    specialRequests: 'Vegetarian meals',
     unitPrice: packages[3].price,
     total: packages[3].price * 2,
     status: 'Completed',
     paymentStatus: 'Paid (Test)',
     paymentMethod: 'Sandbox UPI Test',
-    paymentRef: 'SBX-BAL404-OK',
+    paymentRef: 'SBX-KER404-OK',
   });
 
   await bookingModel.create({
-    bookingRef: 'TRV-2026-KYO202',
+    bookingRef: 'TRV-2026-JAI202',
     userId: traveller.id,
     packageId: packages[1].id,
-    tripId: kyotoTrip.id,
-    startDate: '2026-11-10',
-    endDate: '2026-11-14',
+    tripId: jaipurTrip.id,
+    startDate: '2027-01-10',
+    endDate: '2027-01-14',
     travellers: 2,
     travellerDetails: [{ name: 'Aarav Sharma' }, { name: 'Meera Sharma' }],
     specialRequests: 'Vegetarian meals',
@@ -498,25 +499,25 @@ async function seedDatabase(force = false) {
     status: 'Confirmed',
     paymentStatus: 'Paid (Test)',
     paymentMethod: 'Sandbox Test Card',
-    paymentRef: 'SBX-KYO202-OK',
+    paymentRef: 'SBX-JAI202-OK',
   });
 
   await bookingModel.create({
-    bookingRef: 'TRV-2026-SAN109',
+    bookingRef: 'TRV-2026-GOA109',
     userId: traveller.id,
     packageId: packages[0].id,
-    tripId: santoriniTrip.id,
-    startDate: '2027-06-15',
-    endDate: '2027-06-19',
+    tripId: goaTrip.id,
+    startDate: '2027-02-20',
+    endDate: '2027-02-24',
     travellers: 2,
     travellerDetails: [{ name: 'Aarav Sharma' }, { name: 'Meera Sharma' }],
-    specialRequests: 'Caldera-facing balcony if available',
+    specialRequests: 'Sea-facing room if available',
     unitPrice: packages[0].price,
     total: packages[0].price * 2,
     status: 'Pending',
     paymentStatus: 'Paid (Test)',
-    paymentMethod: 'Sandbox Demo Wallet',
-    paymentRef: 'SBX-SAN109-OK',
+    paymentMethod: 'Sandbox UPI Test',
+    paymentRef: 'SBX-GOA109-OK',
   });
 
   await reviewModel.create({
@@ -524,9 +525,9 @@ async function seedDatabase(force = false) {
     packageId: packages[2].id,
     bookingId: completedBooking.id,
     rating: 5,
-    title: 'Unforgettable views from Jungfraujoch!',
+    title: 'Snow, mountains and great hospitality!',
     comment:
-      'Everything from the chalet check-in to the panoramic rail ascent was seamless. Our guide knew the best photo spots above the glacier.',
+      'From the Volvo ride to the Solang Valley snow activities, everything was smooth. Our host in Old Manali recommended the best cafes and viewpoints.',
   });
 
   console.log('MongoDB database seeded successfully.');
